@@ -6,7 +6,13 @@ const app = express();
 app.use(express.json({ limit: '10mb' }));
 app.use(express.static('public'));
 
-const ai = new GoogleGenAI();
+const apiKey = process.env.GEMINI_API_KEY;
+if (!apiKey) {
+  console.error('Missing GEMINI_API_KEY environment variable.');
+  process.exit(1);
+}
+
+const ai = new GoogleGenAI({ apiKey });
 
 app.post('/api/authenticate', async (req, res) => {
   try {
